@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details — Sugar Rush Café</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'strawberry-pink': '#F7B7C8',
+        'vanilla-cream': '#FFF8ED',
+        'raspberry-red': '#E96B83',
+        'soft-lavender': '#E9DDF8',
+        'peach': '#FFDCCB',
+        'chocolate-brown': '#6B493E',
+        'pure-white': '#FFFFFF',
+        'primary': '#F7B7C8',
+        'on-primary': '#340E1C',
+        'primary-container': '#FFECEF',
+        'on-primary-container': '#4D2331',
+        'secondary': '#FFF8ED',
+        'on-secondary': '#6B493E',
+        'secondary-container': '#F7F0E5',
+        'on-secondary-container': '#4A463F',
+        'accent': '#E96B83',
+        'on-accent': '#400013',
+        'accent-deep': '#A53750',
+        'on-accent-deep': '#FFFFFF',
+        'tertiary': '#E9DDF8',
+        'on-tertiary': '#342D41',
+        'peach-container': '#FFDCCB',
+        'on-peach-container': '#402C20',
+        'surface': '#FFF8ED',
+        'on-surface': '#6B493E',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFECEF',
+        'surface-container': '#F7F0E5',
+        'surface-container-high': '#FFEDE5',
+        'on-surface-variant': '#7A564A',
+        'outline': '#956E62',
+        'outline-variant': '#EBBCAE',
+        'success': '#2E7D32',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5E9',
+        'on-success-container': '#1B5E20',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Poppins:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-surface/95 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../home/Home.html" class="flex items-center gap-3 shrink-0 group">
+          <div class="w-11 h-11 rounded-full bg-primary-container border border-outline-variant flex items-center justify-center shadow-sm">
+            <svg class="w-6 h-6 text-accent-deep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 3c-2.5 0-4.5 1.5-5 3.5C5 7 3.5 8.8 4 11c.5 2 2.5 3 4.5 3h7c2 0 4-1 4.5-3 .5-2.2-1-4-3-4.5C16.5 4.5 14.5 3 12 3z" fill="#F7B7C8"></path>
+              <path d="M6.5 14l1.5 6.5a1.5 1.5 0 001.5 1.2h5a1.5 1.5 0 001.5-1.2L17.5 14" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="12" cy="4" r="1.5" fill="#E96B83" stroke="none"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-surface leading-none" data-design-text-token="headline-sm">Sugar Rush Café</span>
+            <span class="font-body text-body-sm text-accent-deep italic" data-design-text-token="body-sm">Life is Sweeter Here!</span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-gutter-lg" aria-label="Primary navigation">
+          <a href="../home/Home.html" class="font-label text-label-lg text-on-surface hover:text-accent-deep transition-colors" data-design-text-token="label-lg">Home</a>
+          <a href="../our-menu/OurMenu.html" class="font-label text-label-lg text-accent-deep border-b-2 border-accent-deep pb-1" data-design-text-token="label-lg">Our Menu</a>
+          <a href="../about-us/AboutUs.html" class="font-label text-label-lg text-on-surface hover:text-accent-deep transition-colors" data-design-text-token="label-lg">About Us</a>
+          <a href="../gallery/Gallery.html" class="font-label text-label-lg text-on-surface hover:text-accent-deep transition-colors" data-design-text-token="label-lg">Gallery</a>
+          <a href="../table-reservation/TableReservation.html" class="font-label text-label-lg text-on-surface hover:text-accent-deep transition-colors" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="../login-signup/LoginSignUp.html" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-primary-container transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Login / Sign Up</span>
+          </a>
+          <a href="../shopping-cart-checkout/ShoppingCartCheckout.html" aria-label="Shopping cart with 3 items" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-primary-container text-on-primary-container hover:bg-primary transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-accent-deep text-on-accent-deep tabular-nums">
+              <span id="pd-cart-badge" class="font-label text-label-sm" data-design-text-token="label-sm">3</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-gutter-lg py-10">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-body-sm text-on-surface-variant mb-gutter-lg">
+        <a href="../home/Home.html" class="hover:text-accent-deep" data-design-text-token="body-sm">Home</a>
+        <span>/</span>
+        <a href="../our-menu/OurMenu.html" class="hover:text-accent-deep" data-design-text-token="body-sm">Our Menu</a>
+        <span>/</span>
+        <span class="text-on-surface" data-design-text-token="body-sm">Strawberry Cream Shortcake</span>
+      </nav>
+
+      <!-- Product Detail Split -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start mb-section">
+        <div class="lg:col-span-6">
+          <div class="rounded-xl overflow-hidden bg-surface-container-lowest border border-outline-variant shadow-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrACS4a08okxTuIvJhWR7pLyCGg6MgOWXIbyGwEx0-jc4aB0YXeHMTZXFRu9ryNfxpwQc6fUoLhj30bDB18Iecc9yx4RxpuMSDvkv2rJn01kqNz6RugKnfYmPTePWniUO5c7tmY3AK67TrDT_-5raJ0j9boyiF3O88sX89JehNPdy68dloKoUzJaS0KRuQT879L-4NrU66QoCeQ23PbCAmYivyMKP_Y5e3nUlUf0KHFJLaco2g" alt="Strawberry Cream Shortcake" class="w-full h-[380px] lg:h-[500px] object-cover">
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md" data-design-text-token="label-md">Bestseller</span>
+            <span class="inline-flex items-center gap-1 text-success font-label text-label-md" data-design-text-token="label-md">
+              <span class="w-3 h-3 rounded-sm border border-success flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-success"></span></span>
+              100% Eggless
+            </span>
+            <span class="inline-flex items-center gap-1 font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-accent-deep text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              4.9 (184 reviews)
+            </span>
+          </div>
+
+          <h1 class="font-display text-display-md-mobile lg:text-display-md text-on-surface" data-design-text-token="display-md">Strawberry Cream Shortcake</h1>
+          <p class="font-headline text-headline-md text-accent-deep tabular-nums" id="pd-price" data-design-text-token="headline-md">₹380</p>
+
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Three pillowy layers of Madagascar vanilla bean sponge soaked in rosewater syrup, generously frosted with lightly sweetened Chantilly cream and crowned with hand-picked Mahabaleshwar strawberries.
+          </p>
+
+          <!-- Customization Options -->
+          <div class="bg-surface-container-lowest rounded-lg p-gutter-md border border-outline-variant flex flex-col gap-4">
+            <div>
+              <span class="font-label text-label-md text-on-surface block mb-2" data-design-text-token="label-md">Choose Portion Size</span>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="setSize(380, this)" class="size-btn px-4 py-2 rounded-full bg-accent-deep text-on-accent-deep font-label text-label-md" data-design-text-token="label-md">Single Slice (₹380)</button>
+                <button type="button" onclick="setSize(950, this)" class="size-btn px-4 py-2 rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md" data-design-text-token="label-md">500g Cake (₹950)</button>
+                <button type="button" onclick="setSize(1750, this)" class="size-btn px-4 py-2 rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md" data-design-text-token="label-md">1kg Celebration (₹1,750)</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="font-label text-label-md text-on-surface block mb-2" data-design-text-token="label-md">Add-on Toppings</span>
+              <div class="flex flex-wrap gap-2">
+                <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface border border-outline-variant cursor-pointer">
+                  <input type="checkbox" class="rounded text-accent-deep focus:ring-accent-deep">
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Extra Berry Compote (+₹60)</span>
+                </label>
+                <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface border border-outline-variant cursor-pointer">
+                  <input type="checkbox" class="rounded text-accent-deep focus:ring-accent-deep">
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">White Chocolate Drizzle (+₹45)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quantity & Add to Cart -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant">
+              <button type="button" onclick="changeQty(-1)" aria-label="Decrease quantity" class="w-8 h-8 rounded-full hover:bg-primary-container flex items-center justify-center text-on-surface font-title">-</button>
+              <span id="pd-qty" class="font-title text-title-md text-on-surface tabular-nums w-6 text-center" data-design-text-token="title-md">1</span>
+              <button type="button" onclick="changeQty(1)" aria-label="Increase quantity" class="w-8 h-8 rounded-full hover:bg-primary-container flex items-center justify-center text-on-surface font-title">+</button>
+            </div>
+
+            <button type="button" onclick="addDetailToCart()" class="flex-1 inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-accent-deep text-on-accent-deep font-label text-label-lg shadow-sm hover:opacity-90 transition-opacity" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+              <span>Add to Cart</span>
+            </button>
+          </div>
+          <p id="pd-added" class="hidden font-body text-body-sm text-success" data-design-text-token="body-sm">Added to your dessert bag!</p>
+
+          <!-- Ingredients & Allergen Info -->
+          <div class="bg-secondary-container/70 rounded-lg p-gutter-md border border-outline-variant flex flex-col gap-2 mt-2">
+            <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Ingredients &amp; Allergen Information</h3>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              <strong>Ingredients:</strong> Unbleached pastry flour, organic fresh strawberries, dairy whipping cream, Madagascar vanilla extract, cane sugar, rosewater.
+            </p>
+            <p class="font-body text-body-sm text-accent-deep" data-design-text-token="body-sm">
+              <strong>Allergens:</strong> Contains dairy and wheat gluten. Prepared in a kitchen that handles tree nuts.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Products -->
+      <section>
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface mb-gutter-lg" data-design-text-token="headline-lg">Pair It With Something Sweet</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <article class="bg-surface-container-lowest rounded-lg p-gutter-md border border-outline-variant shadow-sm flex flex-col justify-between gap-3 h-full">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsvtGomwDZbVrYE88SWFQ7zFIr0tAw6vOZeuLSpQLO95NysdsrGInhdWgVykm2W_2d0hKal4bzpCCHDn31eoHrwVoK2nTfK5_Vdtzp-qIGfubAG6xH8YI7ZJ8W38mxo6IkIowF3QAzZu9NyMBAC3sgBTXRHJ1c67AxwDJ-GUbXP26TNPjquz6Hg8O59pK32uceJVALahrsDNaEG70TCPEIIXYliFegMADYmdvyozx_moL33Us" alt="Iced Rose Vanilla Latte" class="w-full h-40 object-cover rounded-md mb-3">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Iced Rose Vanilla Latte</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Chilled espresso with rose &amp; milk.</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-secondary-container">
+              <span class="font-title text-title-sm text-on-surface tabular-nums" data-design-text-token="title-sm">₹240</span>
+              <a href="../shopping-cart-checkout/ShoppingCartCheckout.html" class="px-4 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">Add</a>
+            </div>
+          </article>
+          <article class="bg-surface-container-lowest rounded-lg p-gutter-md border border-outline-variant shadow-sm flex flex-col justify-between gap-3 h-full">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2EW2-0dKJaXnbJ0LJpYkvxX43CvCgkMDBCfVNnlbzP-ZkRvCUed4-hVmh4L8K5HcHHd0K9Zrquimvi32fs66MXO7T394XOUB9WyjgaQv0ngpMrKkABoTc9picxZFpA7GXTjXUMw-yf0DmtS8sIkObsOXNgYcj0a2yUwp0MjtstPOl-XSssgBql36mLHZNptGHCFGRaJMydiAgGcqIClUqz1qKbWLlK2BqfwEfVJqbShTJItW9Jw" alt="Raspberry Swirl Cupcake" class="w-full h-40 object-cover rounded-md mb-3">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Raspberry Swirl Cupcake</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Pastel berry buttercream swirl.</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-secondary-container">
+              <span class="font-title text-title-sm text-on-surface tabular-nums" data-design-text-token="title-sm">₹190</span>
+              <a href="../shopping-cart-checkout/ShoppingCartCheckout.html" class="px-4 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">Add</a>
+            </div>
+          </article>
+          <article class="bg-surface-container-lowest rounded-lg p-gutter-md border border-outline-variant shadow-sm flex flex-col justify-between gap-3 h-full">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBKMhobsDdGD3vE-LVu3T-AjObssqgW6tyqE0scDuinrljrd2CaUrDYPjwMQ9x2NHdWf5j5ln55CeJokimNQMzUJeLvxofPv_IAK7AXvwn8Yxwr74CQlHqdNE-3vmiSePqcCc4h0oA6Fn0LKeao_dEDF-QdLvvud5DyRh3vHx5bRWDiz16ecXHq_PymaMavhh_g5O7qMZx8s4TTkJWYPFG5-dJ0AS6YndMDgPVDnBfYiEgl-CReMewJ" alt="Strawberry Rose Milkshake" class="w-full h-40 object-cover rounded-md mb-3">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Strawberry Rose Milkshake</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Velvety gelato shake.</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-secondary-container">
+              <span class="font-title text-title-sm text-on-surface tabular-nums" data-design-text-token="title-sm">₹260</span>
+              <a href="../shopping-cart-checkout/ShoppingCartCheckout.html" class="px-4 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">Add</a>
+            </div>
+          </article>
+          <article class="bg-surface-container-lowest rounded-lg p-gutter-md border border-outline-variant shadow-sm flex flex-col justify-between gap-3 h-full">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAaqbeQh2c-IlSCqxVKhKsmROFFZqtt_0sJBW_I1ntGg3RxGjyAlGSxObvBzTnQjbsssGwzNSySjs9qAq8nbEKGBxgqY2DmBNjmP1na-oyX2mAGTRn66LFUkaONvC0kM3RuDVcBpewvvYro4BTKTXoFmww03l7P7UBbgWTXVmUXXpSrmKMnnMD2ZDFY86GwIIv1RrKtAorfy469IUis7rqBpeTSSBbgD5KhE7Nw6zxk33s4FlalNQ" alt="Raspberry Butter Danish" class="w-full h-40 object-cover rounded-md mb-3">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Raspberry Butter Danish</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Flaky French patisserie treat.</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-secondary-container">
+              <span class="font-title text-title-sm text-on-surface tabular-nums" data-design-text-token="title-sm">₹210</span>
+              <a href="../shopping-cart-checkout/ShoppingCartCheckout.html" class="px-4 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">Add</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg py-12 grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+        <div class="flex flex-col gap-3">
+          <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Sugar Rush Café</span>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Life is Sweeter Here! Handcrafted cakes, waffles, pastries, and specialty coffees made fresh daily.</p>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h4 class="font-title text-title-sm text-on-surface mb-1" data-design-text-token="title-sm">Explore</h4>
+          <a href="../our-menu/OurMenu.html" class="font-body text-body-sm text-on-surface-variant hover:text-accent-deep" data-design-text-token="body-sm">Our Menu</a>
+          <a href="../about-us/AboutUs.html" class="font-body text-body-sm text-on-surface-variant hover:text-accent-deep" data-design-text-token="body-sm">About Us</a>
+          <a href="../gallery/Gallery.html" class="font-body text-body-sm text-on-surface-variant hover:text-accent-deep" data-design-text-token="body-sm">Gallery</a>
+          <a href="../table-reservation/TableReservation.html" class="font-body text-body-sm text-on-surface-variant hover:text-accent-deep" data-design-text-token="body-sm">Reserve a Table</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h4 class="font-title text-title-sm text-on-surface mb-1" data-design-text-token="title-sm">Account</h4>
+          <a href="../customer-profile/CustomerProfile.html" class="font-body text-body-sm text-on-surface-variant hover:text-accent-deep" data-design-text-token="body-sm">My Profile</a>
+          <a href="../shopping-cart-checkout/ShoppingCartCheckout.html" class="font-body text-body-sm text-on-surface-variant hover:text-accent-deep" data-design-text-token="body-sm">Shopping Cart</a>
+          <a href="../admin-dashboard/AdminDashboard.html" class="font-body text-body-sm text-on-surface-variant hover:text-accent-deep" data-design-text-token="body-sm">Admin Portal</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h4 class="font-title text-title-sm text-on-surface mb-1" data-design-text-token="title-sm">Visit Us</h4>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">14 Rosewater Lane, Bandra West, Mumbai</p>
+          <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Open Daily: 9:00 AM – 11:00 PM</p>
+          <p class="font-body text-body-sm text-accent-deep tabular-nums" data-design-text-token="body-sm">+91 98204 55123</p>
+        </div>
+      </div>
+      <div class="border-t border-secondary-container py-4 text-center">
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">© 2026 Sugar Rush Café. Baked with love.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    var qty = 1;
+    function setSize(price, btn) {
+      document.getElementById('pd-price').textContent = '₹' + price.toLocaleString('en-IN');
+      document.querySelectorAll('.size-btn').forEach(function(b) {
+        b.classList.remove('bg-accent-deep', 'text-on-accent-deep');
+        b.classList.add('bg-surface', 'border', 'border-outline-variant', 'text-on-surface');
+      });
+      btn.classList.add('bg-accent-deep', 'text-on-accent-deep');
+      btn.classList.remove('bg-surface', 'border', 'border-outline-variant', 'text-on-surface');
+    }
+    function changeQty(delta) {
+      qty = Math.max(1, qty + delta);
+      document.getElementById('pd-qty').textContent = qty;
+    }
+    function addDetailToCart() {
+      var badge = document.getElementById('pd-cart-badge');
+      badge.textContent = Number(badge.textContent) + qty;
+      document.getElementById('pd-added').classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

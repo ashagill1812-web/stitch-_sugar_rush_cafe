@@ -1,0 +1,305 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table Reservation — Sugar Rush Café</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'strawberry-pink': '#F7B7C8',
+        'vanilla-cream': '#FFF8ED',
+        'raspberry-red': '#E96B83',
+        'soft-lavender': '#E9DDF8',
+        'peach': '#FFDCCB',
+        'chocolate-brown': '#6B493E',
+        'pure-white': '#FFFFFF',
+        'primary': '#F7B7C8',
+        'on-primary': '#340E1C',
+        'primary-container': '#FFECEF',
+        'on-primary-container': '#4D2331',
+        'secondary': '#FFF8ED',
+        'on-secondary': '#6B493E',
+        'secondary-container': '#F7F0E5',
+        'on-secondary-container': '#4A463F',
+        'accent': '#E96B83',
+        'on-accent': '#400013',
+        'accent-deep': '#A53750',
+        'on-accent-deep': '#FFFFFF',
+        'tertiary': '#E9DDF8',
+        'on-tertiary': '#342D41',
+        'peach-container': '#FFDCCB',
+        'on-peach-container': '#402C20',
+        'surface': '#FFF8ED',
+        'on-surface': '#6B493E',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFECEF',
+        'surface-container': '#F7F0E5',
+        'surface-container-high': '#FFEDE5',
+        'on-surface-variant': '#7A564A',
+        'outline': '#956E62',
+        'outline-variant': '#EBBCAE',
+        'success': '#2E7D32',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5E9',
+        'on-success-container': '#1B5E20',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Poppins:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-surface/95 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../home/Home.html" class="flex items-center gap-3 shrink-0 group">
+          <div class="w-11 h-11 rounded-full bg-primary-container border border-outline-variant flex items-center justify-center shadow-sm">
+            <svg class="w-6 h-6 text-accent-deep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 3c-2.5 0-4.5 1.5-5 3.5C5 7 3.5 8.8 4 11c.5 2 2.5 3 4.5 3h7c2 0 4-1 4.5-3 .5-2.2-1-4-3-4.5C16.5 4.5 14.5 3 12 3z" fill="#F7B7C8"></path>
+              <path d="M6.5 14l1.5 6.5a1.5 1.5 0 001.5 1.2h5a1.5 1.5 0 001.5-1.2L17.5 14" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="12" cy="4" r="1.5" fill="#E96B83" stroke="none"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-surface leading-none" data-design-text-token="headline-sm">Sugar Rush Café</span>
+            <span class="font-body text-body-sm text-accent-deep italic" data-design-text-token="body-sm">Life is Sweeter Here!</span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-gutter-lg" aria-label="Primary navigation">
+          <a href="../home/Home.html" class="font-label text-label-lg text-on-surface hover:text-accent-deep transition-colors" data-design-text-token="label-lg">Home</a>
+          <a href="../our-menu/OurMenu.html" class="font-label text-label-lg text-on-surface hover:text-accent-deep transition-colors" data-design-text-token="label-lg">Our Menu</a>
+          <a href="../about-us/AboutUs.html" class="font-label text-label-lg text-on-surface hover:text-accent-deep transition-colors" data-design-text-token="label-lg">About Us</a>
+          <a href="../gallery/Gallery.html" class="font-label text-label-lg text-on-surface hover:text-accent-deep transition-colors" data-design-text-token="label-lg">Gallery</a>
+          <a href="../table-reservation/TableReservation.html" class="font-label text-label-lg text-accent-deep border-b-2 border-accent-deep pb-1" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="../login-signup/LoginSignUp.html" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-primary-container transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Login / Sign Up</span>
+          </a>
+          <a href="../shopping-cart-checkout/ShoppingCartCheckout.html" aria-label="Shopping cart with 3 items" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-primary-container text-on-primary-container hover:bg-primary transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-accent-deep text-on-accent-deep tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">3</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-gutter-lg py-12">
+      <div id="res-wrapper" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <span class="font-body text-body-md text-accent-deep italic" data-design-text-token="body-md">Save Your Sweet Spot</span>
+          <h1 class="font-display text-display-md-mobile lg:text-display-md text-on-surface" data-design-text-token="display-md">Reserve a Table</h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Planning a cozy brunch, dessert date, or birthday celebration? Book your pastel booth in seconds and we will have your table waiting.
+          </p>
+          <div class="rounded-lg overflow-hidden border border-outline-variant shadow-sm mt-2">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAV1q4z8FDxsCnQ2ZQA0kX_hukPOLOhSmT9cBveaMROy1vHW42PNYmOoogBJIiODSM5Z5ZFbrNJadRxbgc2AYMOB1_RxijIT6JcFY4XxW2RwfPyQ_mcgZkVHSICCV8fV5RAmemSL926rtw5TSobG0TaLFM_x4qtrf3fiUVd8REO7YBMfI5povjSimK0jk_uXqib7kBFEdZXwiKqSUfcQ1_H0Kb_6VIxJuPqXMk4oeLikd6qeReXwqRHo6gBNg" alt="Celebration dessert table at Sugar Rush Café" class="w-full h-56 object-cover">
+          </div>
+          <div class="bg-primary-container/50 rounded-lg p-4 border border-outline-variant flex items-center gap-3">
+            <span class="material-symbols-outlined text-accent-deep">schedule</span>
+            <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Open Daily 9:00 AM – 11:00 PM · Walk-ins always welcome!</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form onsubmit="event.preventDefault(); confirmRes();" class="bg-surface-container-lowest rounded-xl p-gutter-xl border border-outline-variant shadow-sm flex flex-col gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Customer Name</span>
+                <input id="res-name" type="text" required placeholder="Ananya Sharma" class="rounded-md bg-surface border border-outline-variant px-4 py-2.5 text-body-md text-on-surface focus:border-accent-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email Address</span>
+                <input type="email" required placeholder="ananya@example.com" class="rounded-md bg-surface border border-outline-variant px-4 py-2.5 text-body-md text-on-surface focus:border-accent-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Phone Number</span>
+                <input type="tel" required placeholder="+91 98201 44512" class="rounded-md bg-surface border border-outline-variant px-4 py-2.5 text-body-md text-on-surface tabular-nums focus:border-accent-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Number of Guests</span>
+                <select class="rounded-md bg-surface border border-outline-variant px-4 py-2.5 text-body-md text-on-surface focus:border-accent-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <option>2 Guests</option>
+                  <option>4 Guests</option>
+                  <option>6 Guests</option>
+                  <option>8+ Celebration Group</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Date</span>
+                <input type="date" required value="2026-12-05" class="rounded-md bg-surface border border-outline-variant px-4 py-2.5 text-body-md text-on-surface tabular-nums focus:border-accent-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Time Slot</span>
+                <select class="rounded-md bg-surface border border-outline-variant px-4 py-2.5 text-body-md text-on-surface tabular-nums focus:border-accent-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <option>11:00 AM (Morning Brunch)</option>
+                  <option>4:00 PM (Afternoon High Tea)</option>
+                  <option>7:30 PM (Evening Dessert)</option>
+                  <option>9:00 PM (Late Sweet Craving)</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Special Requests</span>
+              <textarea rows="3" placeholder="Birthday candle on cake, window booth, eggless preference..." class="rounded-md bg-surface border border-outline-variant px-4 py-2.5 text-body-md text-on-surface focus:border-accent-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+            </label>
+
+            <button type="submit" class="w-full py-3.5 rounded-full bg-accent-deep text-on-accent-deep font-label text-label-lg shadow-sm hover:opacity-90 transition-opacity mt-2" data-design-text-token="label-lg">
+              Confirm Reservation
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Friendly Confirmation Screen -->
+      <div id="res-confirm" class="hidden max-w-xl mx-auto bg-surface-container-lowest rounded-xl p-gutter-xl border border-outline-variant shadow-sm text-center flex flex-col items-center gap-4">
+        <div class="w-16 h-16 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-display-md-mobile">event_available</span>
+        </div>
+        <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Your Table is Reserved!</h2>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          We can&#39;t wait to welcome you! Confirmation <span class="font-mono text-mono-sm text-on-surface">#RES-884</span> has been sent to your email.
+        </p>
+        <div class="flex gap-3 mt-2">
+          <a href="../our-menu/OurMenu.html" class="px-6 py-3 rounded-full bg-primary text-on-primary font-label text-label-lg" data-design-text-token="label-lg">Preview Our Menu</a>
+          <button type="button" onclick="resetRes()" class="px-6 py-3 rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-lg" data-design-text-token="label-lg">Book Another</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg py-12 grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+        <div class="flex flex-col gap-3">
+          <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Sugar Rush Café</span>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Life is Sweeter Here! Handcrafted cakes, waffles, pastries, and specialty coffees made fresh daily.</p>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h4 class="font-title text-title-sm text-on-surface mb-1" data-design-text-token="title-sm">Explore</h4>
+          <a href="../our-menu/OurMenu.html" class="font-body text-body-sm text-on-surface-variant hover:text-accent-deep" data-design-text-token="body-sm">Our Menu</a>
+          <a href="../about-us/AboutUs.html" class="font-body text-body-sm text-on-surface-variant hover:text-accent-deep" data-design-text-token="body-sm">About Us</a>
+          <a href="../gallery/Gallery.html" class="font-body text-body-sm text-on-surface-variant hover:text-accent-deep" data-design-text-token="body-sm">Gallery</a>
+          <a href="../table-reservation/TableReservation.html" class="font-body text-body-sm text-on-surface-variant hover:text-accent-deep" data-design-text-token="body-sm">Reserve a Table</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h4 class="font-title text-title-sm text-on-surface mb-1" data-design-text-token="title-sm">Account</h4>
+          <a href="../customer-profile/CustomerProfile.html" class="font-body text-body-sm text-on-surface-variant hover:text-accent-deep" data-design-text-token="body-sm">My Profile</a>
+          <a href="../shopping-cart-checkout/ShoppingCartCheckout.html" class="font-body text-body-sm text-on-surface-variant hover:text-accent-deep" data-design-text-token="body-sm">Shopping Cart</a>
+          <a href="../admin-dashboard/AdminDashboard.html" class="font-body text-body-sm text-on-surface-variant hover:text-accent-deep" data-design-text-token="body-sm">Admin Portal</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h4 class="font-title text-title-sm text-on-surface mb-1" data-design-text-token="title-sm">Visit Us</h4>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">14 Rosewater Lane, Bandra West, Mumbai</p>
+          <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Open Daily: 9:00 AM – 11:00 PM</p>
+          <p class="font-body text-body-sm text-accent-deep tabular-nums" data-design-text-token="body-sm">+91 98204 55123</p>
+        </div>
+      </div>
+      <div class="border-t border-secondary-container py-4 text-center">
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">© 2026 Sugar Rush Café. Baked with love.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function confirmRes() {
+      document.getElementById('res-wrapper').classList.add('hidden');
+      document.getElementById('res-confirm').classList.remove('hidden');
+    }
+    function resetRes() {
+      document.getElementById('res-confirm').classList.add('hidden');
+      document.getElementById('res-wrapper').classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

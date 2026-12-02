@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Sign Up — Sugar Rush Café</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'strawberry-pink': '#F7B7C8',
+        'vanilla-cream': '#FFF8ED',
+        'raspberry-red': '#E96B83',
+        'soft-lavender': '#E9DDF8',
+        'peach': '#FFDCCB',
+        'chocolate-brown': '#6B493E',
+        'pure-white': '#FFFFFF',
+        'primary': '#F7B7C8',
+        'on-primary': '#340E1C',
+        'primary-container': '#FFECEF',
+        'on-primary-container': '#4D2331',
+        'secondary': '#FFF8ED',
+        'on-secondary': '#6B493E',
+        'secondary-container': '#F7F0E5',
+        'on-secondary-container': '#4A463F',
+        'accent': '#E96B83',
+        'on-accent': '#400013',
+        'accent-deep': '#A53750',
+        'on-accent-deep': '#FFFFFF',
+        'tertiary': '#E9DDF8',
+        'on-tertiary': '#342D41',
+        'peach-container': '#FFDCCB',
+        'on-peach-container': '#402C20',
+        'surface': '#FFF8ED',
+        'on-surface': '#6B493E',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFECEF',
+        'surface-container': '#F7F0E5',
+        'surface-container-high': '#FFEDE5',
+        'on-surface-variant': '#7A564A',
+        'outline': '#956E62',
+        'outline-variant': '#EBBCAE',
+        'success': '#2E7D32',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5E9',
+        'on-success-container': '#1B5E20',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Poppins:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex items-center justify-center p-4 sm:p-gutter-lg bg-gradient-to-br from-surface via-primary-container/40 to-tertiary/40" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="max-w-5xl w-full bg-surface-container-lowest rounded-xl border border-outline-variant shadow-md overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+
+      <!-- Left Visual Welcome Panel -->
+      <div class="lg:col-span-5 relative bg-primary-container p-gutter-xl flex flex-col justify-between gap-6">
+        <a href="../home/Home.html" class="inline-flex items-center gap-2 text-on-primary-container font-label text-label-md hover:underline">
+          <span class="material-symbols-outlined text-title-md">arrow_back</span>
+          <span data-design-text-token="label-md">Back to Café</span>
+        </a>
+        <div>
+          <span class="font-body text-body-md text-accent-deep italic" data-design-text-token="body-md">Life is Sweeter Here!</span>
+          <h1 class="font-display text-display-md-mobile text-on-surface mt-1" data-design-text-token="display-md-mobile">Welcome Back, Sweet Tooth!</h1>
+          <p class="font-body text-body-md text-on-surface-variant mt-2" data-design-text-token="body-md">
+            Sign in to track your dessert deliveries, save your favourite cakes, and earn sweet loyalty rewards.
+          </p>
+        </div>
+        <div class="rounded-lg overflow-hidden border-2 border-surface-container-lowest shadow-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2EW2-0dKJaXnbJ0LJpYkvxX43CvCgkMDBCfVNnlbzP-ZkRvCUed4-hVmh4L8K5HcHHd0K9Zrquimvi32fs66MXO7T394XOUB9WyjgaQv0ngpMrKkABoTc9picxZFpA7GXTjXUMw-yf0DmtS8sIkObsOXNgYcj0a2yUwp0MjtstPOl-XSssgBql36mLHZNptGHCFGRaJMydiAgGcqIClUqz1qKbWLlK2BqfwEfVJqbShTJItW9Jw" alt="Pastel buttercream cupcakes" class="w-full h-56 object-cover">
+        </div>
+      </div>
+
+      <!-- Right Auth Form Panel -->
+      <div class="lg:col-span-7 p-gutter-xl flex flex-col justify-center gap-6">
+        <!-- Toggle Tabs -->
+        <div class="inline-flex p-1 rounded-full bg-secondary-container self-start">
+          <button id="tab-login" type="button" onclick="switchAuth(&#39;login&#39;)" class="px-6 py-2 rounded-full bg-surface-container-lowest text-on-surface font-label text-label-md shadow-sm" data-design-text-token="label-md">Sign In</button>
+          <button id="tab-signup" type="button" onclick="switchAuth(&#39;signup&#39;)" class="px-6 py-2 rounded-full text-on-surface-variant font-label text-label-md" data-design-text-token="label-md">Sign Up</button>
+        </div>
+
+        <!-- Sign In Form -->
+        <form id="form-login" action="../customer-profile/CustomerProfile.html" class="flex flex-col gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email Address</span>
+            <input type="email" required placeholder="meera@example.com" class="rounded-md bg-surface border border-outline-variant px-4 py-2.5 text-body-md text-on-surface focus:border-accent-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <div class="flex justify-between items-center">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Password</span>
+              <a href="#forgot" class="font-body text-body-sm text-accent-deep hover:underline" data-design-text-token="body-sm">Forgot password?</a>
+            </div>
+            <div class="relative flex items-center">
+              <input id="login-pass" type="password" required placeholder="••••••••" class="w-full rounded-md bg-surface border border-outline-variant px-4 py-2.5 text-body-md text-on-surface focus:border-accent-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <button type="button" onclick="togglePass(&#39;login-pass&#39;)" aria-label="Toggle password visibility" class="absolute right-3 text-on-surface-variant">
+                <span class="material-symbols-outlined text-title-md">visibility</span>
+              </button>
+            </div>
+          </label>
+          <button type="submit" class="w-full py-3.5 rounded-full bg-accent-deep text-on-accent-deep font-label text-label-lg shadow-sm hover:opacity-90 transition-opacity mt-1" data-design-text-token="label-lg">
+            Sign In to Sugar Rush
+          </button>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="form-signup" action="../customer-profile/CustomerProfile.html" class="hidden flex-col gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Full Name</span>
+            <input type="text" required placeholder="Meera Nair" class="rounded-md bg-surface border border-outline-variant px-4 py-2.5 text-body-md text-on-surface focus:border-accent-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email Address</span>
+            <input type="email" required placeholder="meera@example.com" class="rounded-md bg-surface border border-outline-variant px-4 py-2.5 text-body-md text-on-surface focus:border-accent-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Create Password</span>
+            <input type="password" required placeholder="At least 8 characters" class="rounded-md bg-surface border border-outline-variant px-4 py-2.5 text-body-md text-on-surface focus:border-accent-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <button type="submit" class="w-full py-3.5 rounded-full bg-accent-deep text-on-accent-deep font-label text-label-lg shadow-sm hover:opacity-90 transition-opacity mt-1" data-design-text-token="label-lg">
+            Create Sweet Account
+          </button>
+        </form>
+
+        <div class="relative flex items-center py-1">
+          <div class="flex-grow border-t border-outline-variant"></div>
+          <span class="mx-3 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">or continue with</span>
+          <div class="flex-grow border-t border-outline-variant"></div>
+        </div>
+
+        <button type="button" class="w-full py-3 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md flex items-center justify-center gap-2.5 hover:bg-primary-container transition-colors" data-design-text-token="label-md">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.5 14.6 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12s4.3 9.5 9.5 9.5c5.5 0 9.1-3.9 9.1-9.3 0-.6-.1-1.1-.2-1.6H12z"></path>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchAuth(mode) {
+      var isLogin = mode === 'login';
+      document.getElementById('form-login').classList.toggle('hidden', !isLogin);
+      document.getElementById('form-signup').classList.toggle('hidden', isLogin);
+      document.getElementById('form-signup').classList.toggle('flex', !isLogin);
+      document.getElementById('tab-login').classList.toggle('bg-surface-container-lowest', isLogin);
+      document.getElementById('tab-login').classList.toggle('shadow-sm', isLogin);
+      document.getElementById('tab-signup').classList.toggle('bg-surface-container-lowest', !isLogin);
+      document.getElementById('tab-signup').classList.toggle('shadow-sm', !isLogin);
+    }
+    function togglePass(id) {
+      var el = document.getElementById(id);
+      el.type = el.type === 'password' ? 'text' : 'password';
+    }
+  </script>
+
+
+</body></html>

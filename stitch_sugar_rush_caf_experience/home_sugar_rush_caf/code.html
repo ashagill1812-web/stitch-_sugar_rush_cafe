@@ -1,0 +1,637 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Sugar Rush Café</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'strawberry-pink': '#F7B7C8',
+        'vanilla-cream': '#FFF8ED',
+        'raspberry-red': '#E96B83',
+        'soft-lavender': '#E9DDF8',
+        'peach': '#FFDCCB',
+        'chocolate-brown': '#6B493E',
+        'pure-white': '#FFFFFF',
+        'primary': '#F7B7C8',
+        'on-primary': '#340E1C',
+        'primary-container': '#FFECEF',
+        'on-primary-container': '#4D2331',
+        'secondary': '#FFF8ED',
+        'on-secondary': '#6B493E',
+        'secondary-container': '#F7F0E5',
+        'on-secondary-container': '#4A463F',
+        'accent': '#E96B83',
+        'on-accent': '#400013',
+        'accent-deep': '#A53750',
+        'on-accent-deep': '#FFFFFF',
+        'tertiary': '#E9DDF8',
+        'on-tertiary': '#342D41',
+        'peach-container': '#FFDCCB',
+        'on-peach-container': '#402C20',
+        'surface': '#FFF8ED',
+        'on-surface': '#6B493E',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFECEF',
+        'surface-container': '#F7F0E5',
+        'surface-container-high': '#FFEDE5',
+        'on-surface-variant': '#7A564A',
+        'outline': '#956E62',
+        'outline-variant': '#EBBCAE',
+        'success': '#2E7D32',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5E9',
+        'on-success-container': '#1B5E20',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Poppins:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-surface/95 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../home/Home.html" class="flex items-center gap-3 shrink-0 group">
+          <div class="w-11 h-11 rounded-full bg-primary-container border border-outline-variant flex items-center justify-center shadow-sm">
+            <svg class="w-6 h-6 text-accent-deep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 3c-2.5 0-4.5 1.5-5 3.5C5 7 3.5 8.8 4 11c.5 2 2.5 3 4.5 3h7c2 0 4-1 4.5-3 .5-2.2-1-4-3-4.5C16.5 4.5 14.5 3 12 3z" fill="#F7B7C8"></path>
+              <path d="M6.5 14l1.5 6.5a1.5 1.5 0 001.5 1.2h5a1.5 1.5 0 001.5-1.2L17.5 14" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="12" cy="4" r="1.5" fill="#E96B83" stroke="none"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-surface leading-none" data-design-text-token="headline-sm">Sugar Rush Café</span>
+            <span class="font-body text-body-sm text-accent-deep italic" data-design-text-token="body-sm">Life is Sweeter Here!</span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-gutter-lg" aria-label="Primary navigation">
+          <a href="../home/Home.html" class="font-label text-label-lg text-accent-deep border-b-2 border-accent-deep pb-1" data-design-text-token="label-lg">Home</a>
+          <a href="../our-menu/OurMenu.html" class="font-label text-label-lg text-on-surface hover:text-accent-deep transition-colors duration-state-change" data-design-text-token="label-lg">Our Menu</a>
+          <a href="../about-us/AboutUs.html" class="font-label text-label-lg text-on-surface hover:text-accent-deep transition-colors duration-state-change" data-design-text-token="label-lg">About Us</a>
+          <a href="../gallery/Gallery.html" class="font-label text-label-lg text-on-surface hover:text-accent-deep transition-colors duration-state-change" data-design-text-token="label-lg">Gallery</a>
+          <a href="../table-reservation/TableReservation.html" class="font-label text-label-lg text-on-surface hover:text-accent-deep transition-colors duration-state-change" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="../login-signup/LoginSignUp.html" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Login / Sign Up</span>
+          </a>
+          <a href="../shopping-cart-checkout/ShoppingCartCheckout.html" aria-label="Shopping cart with 3 items" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-primary-container text-on-primary-container hover:bg-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-accent-deep text-on-accent-deep tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">3</span>
+            </span>
+          </a>
+          <button type="button" onclick="document.getElementById(&#39;mobile-nav&#39;).classList.toggle(&#39;hidden&#39;)" aria-label="Toggle menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+      <!-- Mobile Nav Drawer -->
+      <div id="mobile-nav" class="hidden lg:hidden bg-surface-container-lowest border-t border-outline-variant px-4 py-4">
+        <div class="flex flex-col gap-3">
+          <a href="../home/Home.html" class="font-label text-label-lg text-accent-deep py-1" data-design-text-token="label-lg">Home</a>
+          <a href="../our-menu/OurMenu.html" class="font-label text-label-lg text-on-surface py-1" data-design-text-token="label-lg">Our Menu</a>
+          <a href="../about-us/AboutUs.html" class="font-label text-label-lg text-on-surface py-1" data-design-text-token="label-lg">About Us</a>
+          <a href="../gallery/Gallery.html" class="font-label text-label-lg text-on-surface py-1" data-design-text-token="label-lg">Gallery</a>
+          <a href="../table-reservation/TableReservation.html" class="font-label text-label-lg text-on-surface py-1" data-design-text-token="label-lg">Contact</a>
+          <a href="../login-signup/LoginSignUp.html" class="font-label text-label-lg text-on-surface py-1" data-design-text-token="label-lg">Login / Sign Up</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="relative overflow-hidden bg-gradient-to-br from-surface via-primary-container/50 to-peach-container/40 py-12 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center gap-2 self-start px-4 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant shadow-sm">
+              <span class="material-symbols-outlined text-accent-deep text-title-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Handcrafted Daily in Small Batches</span>
+            </div>
+
+            <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+              A Little Sweetness, A Lot of Happiness!
+            </h1>
+
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Discover your favourite desserts, freshly prepared with love and the finest ingredients. From cloud-soft berry cakes to warm Belgian waffles, every bite is pure joy.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <!-- COMPONENT: button-primary -->
+              <a href="../our-menu/OurMenu.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-primary text-on-primary shadow-sm hover:bg-accent hover:text-on-accent transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Explore Our Menu</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+              <!-- COMPONENT: button-primary-accent -->
+              <a href="../shopping-cart-checkout/ShoppingCartCheckout.html" data-component-id="button-primary-accent" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-accent-deep text-on-accent-deep shadow-sm hover:opacity-90 transition-opacity duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Order Now</span>
+              </a>
+            </div>
+
+            <div class="flex items-center gap-gutter-lg pt-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-accent-deep text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="font-title text-title-sm text-on-surface tabular-nums" data-design-text-token="title-sm">4.9 (2,400+ Reviews)</span>
+              </div>
+              <div class="h-4 w-px bg-outline-variant"></div>
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-success text-title-lg" aria-hidden="true">eco</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">100% Eggless Options</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 relative">
+            <div class="relative rounded-xl overflow-hidden border-4 border-surface-container-lowest shadow-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAnEgRNmq195h4Uy9t178IjFfd0EX_uBG03OKtXOwmWWWHGPW2AFvl4znxVUaIZHPj3M-OAL4Ri9zn9c0me41NqQbQEn0guCrAyyhLsO-PytoiBRcoBphrxWTXqbFInO6R9rW2dJjDZ5sxTtgitHxJg7zBK6mpajuHl8Ui705BynEpd9EAdXGejmwhbVSIw0NcOlD2eUTD6aUQufBse9J9xZENlBUpqiE3TBUn39TGDymYZFrpv9hvs" alt="Strawberry cream layer cake, frosted cupcakes, Belgian waffles, and pink milkshake at Sugar Rush Café" class="w-full h-[360px] lg:h-[460px] object-cover">
+            </div>
+            <!-- Floating Dessert Card -->
+            <div class="hidden sm:flex items-center gap-3 absolute -bottom-4 left-6 bg-surface-container-lowest px-4 py-3 rounded-lg border border-outline-variant shadow-md">
+              <div class="w-10 h-10 rounded-full bg-peach-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-accent-deep" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">cake</span>
+              </div>
+              <div>
+                <p class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Freshly Baked Every Morning</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">30-min express dessert delivery</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Popular Categories -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-gutter-lg py-section">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div>
+            <span class="font-body text-body-md text-accent-deep italic" data-design-text-token="body-md">Sweet Cravings</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Popular Categories</h2>
+          </div>
+          <a href="../our-menu/OurMenu.html" class="inline-flex items-center gap-1 font-label text-label-lg text-accent-deep hover:underline" data-design-text-token="label-lg">
+            <span>View All 10 Categories</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-gutter-md items-stretch">
+          <a href="../our-menu/OurMenu.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest rounded-lg p-3 border border-outline-variant shadow-sm flex flex-col gap-3 hover:-translate-y-1 transition-transform duration-state-change h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrACS4a08okxTuIvJhWR7pLyCGg6MgOWXIbyGwEx0-jc4aB0YXeHMTZXFRu9ryNfxpwQc6fUoLhj30bDB18Iecc9yx4RxpuMSDvkv2rJn01kqNz6RugKnfYmPTePWniUO5c7tmY3AK67TrDT_-5raJ0j9boyiF3O88sX89JehNPdy68dloKoUzJaS0KRuQT879L-4NrU66QoCeQ23PbCAmYivyMKP_Y5e3nUlUf0KHFJLaco2g" alt="Artisan Cakes" class="w-full h-32 object-cover rounded-md">
+            <div class="text-center">
+              <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Cakes</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">12 Varieties</p>
+            </div>
+          </a>
+          <a href="../our-menu/OurMenu.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest rounded-lg p-3 border border-outline-variant shadow-sm flex flex-col gap-3 hover:-translate-y-1 transition-transform duration-state-change h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2EW2-0dKJaXnbJ0LJpYkvxX43CvCgkMDBCfVNnlbzP-ZkRvCUed4-hVmh4L8K5HcHHd0K9Zrquimvi32fs66MXO7T394XOUB9WyjgaQv0ngpMrKkABoTc9picxZFpA7GXTjXUMw-yf0DmtS8sIkObsOXNgYcj0a2yUwp0MjtstPOl-XSssgBql36mLHZNptGHCFGRaJMydiAgGcqIClUqz1qKbWLlK2BqfwEfVJqbShTJItW9Jw" alt="Frosted Cupcakes" class="w-full h-32 object-cover rounded-md">
+            <div class="text-center">
+              <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Cupcakes</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">10 Flavors</p>
+            </div>
+          </a>
+          <a href="../our-menu/OurMenu.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest rounded-lg p-3 border border-outline-variant shadow-sm flex flex-col gap-3 hover:-translate-y-1 transition-transform duration-state-change h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2oB1mYGh0shY5ibR352Rk5poJ9pE-oRPUCred0CkKghmte8RAU0N2UAEYrCchudNEqkgK80knfKFjR71Q3VvLdgLXBRJ49vreGF8kLJfckfzLqkldMdlfb5l3zspBreIZCp4yZPKuilb3-YqesTaD3eVYiO_uvkVu0zVWdL4NBsvf4KCl622enW1QayMF22ylU91mpSiTHFdDHiKnnGYvMAzoVaXZbBLQRDLL-Yc7eAGVwiS1" alt="Belgian Waffles" class="w-full h-32 object-cover rounded-md">
+            <div class="text-center">
+              <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Waffles</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">8 Combos</p>
+            </div>
+          </a>
+          <a href="../our-menu/OurMenu.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest rounded-lg p-3 border border-outline-variant shadow-sm flex flex-col gap-3 hover:-translate-y-1 transition-transform duration-state-change h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBjy7miPoJQgVwj7TWHoXRTQceMXEcDyCXNz21chFu7Cy6pExTz8r0oxEbTlDEhE2yNrP2EDHxNheJeAxkm8ocMsN2hfXLBsgxeKF3QfXPWSjJ74KuYouZX28UugXWQvfNFDU5voKDvDcBNOKGfo2zj-6rEsVSnjkUWuiNpIwYp_qP8zdwcIJVrDY09F3UUx-fuD1-C32l6No1iaDT188TOaLaljTE_1V2Y3DJ7jPvnGEdBaffY2Q" alt="Soufflé Pancakes" class="w-full h-32 object-cover rounded-md">
+            <div class="text-center">
+              <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Pancakes</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">6 Stacks</p>
+            </div>
+          </a>
+          <a href="../our-menu/OurMenu.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest rounded-lg p-3 border border-outline-variant shadow-sm flex flex-col gap-3 hover:-translate-y-1 transition-transform duration-state-change h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBKMhobsDdGD3vE-LVu3T-AjObssqgW6tyqE0scDuinrljrd2CaUrDYPjwMQ9x2NHdWf5j5ln55CeJokimNQMzUJeLvxofPv_IAK7AXvwn8Yxwr74CQlHqdNE-3vmiSePqcCc4h0oA6Fn0LKeao_dEDF-QdLvvud5DyRh3vHx5bRWDiz16ecXHq_PymaMavhh_g5O7qMZx8s4TTkJWYPFG5-dJ0AS6YndMDgPVDnBfYiEgl-CReMewJ" alt="Thick Milkshakes" class="w-full h-32 object-cover rounded-md">
+            <div class="text-center">
+              <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Milkshakes</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">9 Shakes</p>
+            </div>
+          </a>
+          <a href="../our-menu/OurMenu.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest rounded-lg p-3 border border-outline-variant shadow-sm flex flex-col gap-3 hover:-translate-y-1 transition-transform duration-state-change h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsvtGomwDZbVrYE88SWFQ7zFIr0tAw6vOZeuLSpQLO95NysdsrGInhdWgVykm2W_2d0hKal4bzpCCHDn31eoHrwVoK2nTfK5_Vdtzp-qIGfubAG6xH8YI7ZJ8W38mxo6IkIowF3QAzZu9NyMBAC3sgBTXRHJ1c67AxwDJ-GUbXP26TNPjquz6Hg8O59pK32uceJVALahrsDNaEG70TCPEIIXYliFegMADYmdvyozx_moL33Us" alt="Specialty Coffee" class="w-full h-32 object-cover rounded-md">
+            <div class="text-center">
+              <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Coffee</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">11 Brews</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Best Sellers -->
+      <section class="bg-secondary-container/60 py-section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg">
+          <div class="text-center max-w-2xl mx-auto mb-gutter-xl">
+            <span class="font-body text-body-md text-accent-deep italic" data-design-text-token="body-md">Loved by Dessert Lovers</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface mt-1" data-design-text-token="headline-lg">Our Best Sellers</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- Card 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest rounded-lg p-gutter-md border border-outline-variant shadow-sm flex flex-col justify-between gap-gutter-md hover:-translate-y-1 transition-transform duration-state-change h-full">
+              <div>
+                <div class="relative rounded-md overflow-hidden mb-3">
+                  <a href="../product-details/ProductDetails.html">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrACS4a08okxTuIvJhWR7pLyCGg6MgOWXIbyGwEx0-jc4aB0YXeHMTZXFRu9ryNfxpwQc6fUoLhj30bDB18Iecc9yx4RxpuMSDvkv2rJn01kqNz6RugKnfYmPTePWniUO5c7tmY3AK67TrDT_-5raJ0j9boyiF3O88sX89JehNPdy68dloKoUzJaS0KRuQT879L-4NrU66QoCeQ23PbCAmYivyMKP_Y5e3nUlUf0KHFJLaco2g" alt="Strawberry Shortcake Slice" class="w-full h-48 object-cover">
+                  </a>
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Bestseller</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="inline-flex items-center gap-1 text-success font-label text-label-sm" data-design-text-token="label-sm">
+                    <span class="w-2.5 h-2.5 rounded-sm border border-success flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-success"></span></span>
+                    Pure Veg
+                  </span>
+                  <span class="inline-flex items-center gap-1 font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-accent-deep text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    4.9
+                  </span>
+                </div>
+                <a href="../product-details/ProductDetails.html" class="font-title text-title-md text-on-surface hover:text-accent-deep" data-design-text-token="title-md">Strawberry Cream Shortcake</a>
+                <p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">Fluffy sponge, Mahabaleshwar berries &amp; whipped cream.</p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-secondary-container">
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹380</span>
+                <a href="../shopping-cart-checkout/ShoppingCartCheckout.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-on-primary hover:bg-accent hover:text-on-accent transition-colors duration-state-change">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Add to Cart</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest rounded-lg p-gutter-md border border-outline-variant shadow-sm flex flex-col justify-between gap-gutter-md hover:-translate-y-1 transition-transform duration-state-change h-full">
+              <div>
+                <div class="relative rounded-md overflow-hidden mb-3">
+                  <a href="../product-details/ProductDetails.html">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2oB1mYGh0shY5ibR352Rk5poJ9pE-oRPUCred0CkKghmte8RAU0N2UAEYrCchudNEqkgK80knfKFjR71Q3VvLdgLXBRJ49vreGF8kLJfckfzLqkldMdlfb5l3zspBreIZCp4yZPKuilb3-YqesTaD3eVYiO_uvkVu0zVWdL4NBsvf4KCl622enW1QayMF22ylU91mpSiTHFdDHiKnnGYvMAzoVaXZbBLQRDLL-Yc7eAGVwiS1" alt="Berry Bliss Belgian Waffle" class="w-full h-48 object-cover">
+                  </a>
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-peach-container text-on-peach-container font-label text-label-sm" data-design-text-token="label-sm">Hot &amp; Crisp</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="inline-flex items-center gap-1 text-success font-label text-label-sm" data-design-text-token="label-sm">
+                    <span class="w-2.5 h-2.5 rounded-sm border border-success flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-success"></span></span>
+                    Pure Veg
+                  </span>
+                  <span class="inline-flex items-center gap-1 font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-accent-deep text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    4.8
+                  </span>
+                </div>
+                <a href="../product-details/ProductDetails.html" class="font-title text-title-md text-on-surface hover:text-accent-deep" data-design-text-token="title-md">Berry Bliss Belgian Waffle</a>
+                <p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">Golden waffle with vanilla gelato &amp; Belgian chocolate.</p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-secondary-container">
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹320</span>
+                <a href="../shopping-cart-checkout/ShoppingCartCheckout.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-on-primary hover:bg-accent hover:text-on-accent transition-colors duration-state-change">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Add to Cart</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest rounded-lg p-gutter-md border border-outline-variant shadow-sm flex flex-col justify-between gap-gutter-md hover:-translate-y-1 transition-transform duration-state-change h-full">
+              <div>
+                <div class="relative rounded-md overflow-hidden mb-3">
+                  <a href="../product-details/ProductDetails.html">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2EW2-0dKJaXnbJ0LJpYkvxX43CvCgkMDBCfVNnlbzP-ZkRvCUed4-hVmh4L8K5HcHHd0K9Zrquimvi32fs66MXO7T394XOUB9WyjgaQv0ngpMrKkABoTc9picxZFpA7GXTjXUMw-yf0DmtS8sIkObsOXNgYcj0a2yUwp0MjtstPOl-XSssgBql36mLHZNptGHCFGRaJMydiAgGcqIClUqz1qKbWLlK2BqfwEfVJqbShTJItW9Jw" alt="Lavender Rose Cupcake" class="w-full h-48 object-cover">
+                  </a>
+                </div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="inline-flex items-center gap-1 text-success font-label text-label-sm" data-design-text-token="label-sm">
+                    <span class="w-2.5 h-2.5 rounded-sm border border-success flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-success"></span></span>
+                    Pure Veg
+                  </span>
+                  <span class="inline-flex items-center gap-1 font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-accent-deep text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    4.9
+                  </span>
+                </div>
+                <a href="../product-details/ProductDetails.html" class="font-title text-title-md text-on-surface hover:text-accent-deep" data-design-text-token="title-md">Raspberry Swirl Cupcake</a>
+                <p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">Vanilla bean sponge crowned with raspberry buttercream.</p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-secondary-container">
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹190</span>
+                <a href="../shopping-cart-checkout/ShoppingCartCheckout.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-on-primary hover:bg-accent hover:text-on-accent transition-colors duration-state-change">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Add to Cart</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest rounded-lg p-gutter-md border border-outline-variant shadow-sm flex flex-col justify-between gap-gutter-md hover:-translate-y-1 transition-transform duration-state-change h-full">
+              <div>
+                <div class="relative rounded-md overflow-hidden mb-3">
+                  <a href="../product-details/ProductDetails.html">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBKMhobsDdGD3vE-LVu3T-AjObssqgW6tyqE0scDuinrljrd2CaUrDYPjwMQ9x2NHdWf5j5ln55CeJokimNQMzUJeLvxofPv_IAK7AXvwn8Yxwr74CQlHqdNE-3vmiSePqcCc4h0oA6Fn0LKeao_dEDF-QdLvvud5DyRh3vHx5bRWDiz16ecXHq_PymaMavhh_g5O7qMZx8s4TTkJWYPFG5-dJ0AS6YndMDgPVDnBfYiEgl-CReMewJ" alt="Strawberry Rose Thick Shake" class="w-full h-48 object-cover">
+                  </a>
+                </div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="inline-flex items-center gap-1 text-success font-label text-label-sm" data-design-text-token="label-sm">
+                    <span class="w-2.5 h-2.5 rounded-sm border border-success flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-success"></span></span>
+                    Pure Veg
+                  </span>
+                  <span class="inline-flex items-center gap-1 font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-accent-deep text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    4.8
+                  </span>
+                </div>
+                <a href="../product-details/ProductDetails.html" class="font-title text-title-md text-on-surface hover:text-accent-deep" data-design-text-token="title-md">Strawberry Rose Milkshake</a>
+                <p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">Velvety strawberry gelato spun with rose &amp; cream.</p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-secondary-container">
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹260</span>
+                <a href="../shopping-cart-checkout/ShoppingCartCheckout.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-on-primary hover:bg-accent hover:text-on-accent transition-colors duration-state-change">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Add to Cart</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Today's Special / Chef's Special -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-gutter-lg py-section">
+        <div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-6 h-72 lg:h-[420px]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBjy7miPoJQgVwj7TWHoXRTQceMXEcDyCXNz21chFu7Cy6pExTz8r0oxEbTlDEhE2yNrP2EDHxNheJeAxkm8ocMsN2hfXLBsgxeKF3QfXPWSjJ74KuYouZX28UugXWQvfNFDU5voKDvDcBNOKGfo2zj-6rEsVSnjkUWuiNpIwYp_qP8zdwcIJVrDY09F3UUx-fuD1-C32l6No1iaDT188TOaLaljTE_1V2Y3DJ7jPvnGEdBaffY2Q" alt="Chef&#39;s Special Cloud Berry Soufflé Pancakes" class="w-full h-full object-cover">
+          </div>
+          <div class="lg:col-span-6 p-gutter-xl flex flex-col gap-gutter-md">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="self-start inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-tertiary text-on-tertiary font-label text-label-md" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">auto_awesome</span>
+              Today&#39;s Chef&#39;s Special
+            </span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Cloud Berry Soufflé Pancakes</h2>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Airy, melt-in-your-mouth Japanese-style soufflé pancakes served warm with house-made raspberry compote, Madagascar vanilla mascarpone, and toasted almond flakes.
+            </p>
+            <div class="flex items-center gap-gutter-lg">
+              <div>
+                <span class="font-body text-body-sm text-on-surface-variant line-through tabular-nums" data-design-text-token="body-sm">₹440</span>
+                <span class="font-headline text-headline-md text-accent-deep ml-2 tabular-nums" data-design-text-token="headline-md">₹360</span>
+              </div>
+              <a href="../product-details/ProductDetails.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent-deep text-on-accent-deep hover:opacity-90 transition-opacity duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Order Now</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Promotional Banner -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-gutter-lg pb-section">
+        <div class="rounded-xl bg-gradient-to-r from-primary-container via-peach-container to-tertiary p-gutter-xl border border-outline-variant flex flex-col md:flex-row items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-2 text-center md:text-left">
+            <span class="font-label text-label-md text-accent-deep uppercase tracking-wider" data-design-text-token="label-md">Limited Time Treat</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Sweet Moments, Special Offers!</h2>
+            <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+              Enjoy <strong class="font-semibold text-on-surface">20% Off</strong> your first dessert box or café table booking with code <span class="font-mono text-mono-sm bg-surface-container-lowest px-2.5 py-1 rounded-sm border border-outline-variant text-accent-deep">SWEET20</span>.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <a href="../table-reservation/TableReservation.html" class="px-6 py-3 rounded-full bg-accent-deep text-on-accent-deep font-label text-label-lg hover:opacity-90 transition-opacity" data-design-text-token="label-lg">Book a Table</a>
+            <a href="../our-menu/OurMenu.html" class="px-6 py-3 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-primary-container transition-colors" data-design-text-token="label-lg">Claim Offer</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Customer Testimonials -->
+      <section class="bg-secondary-container/50 py-section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg">
+          <div class="text-center max-w-xl mx-auto mb-gutter-xl">
+            <span class="font-body text-body-md text-accent-deep italic" data-design-text-token="body-md">Sweet Words</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Why Guests Adore Us</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="bg-surface-container-lowest rounded-lg p-gutter-lg border border-outline-variant shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-3">
+                <div class="flex text-accent-deep">
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  &#34;The Strawberry Shortcake tastes like a cloud! The pastel café ambiance and iced rose latte make it my favorite weekend spot in town.&#34;
+                </p>
+              </div>
+              <div class="flex items-center gap-3 pt-3 border-t border-secondary-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBH3AHoIfD89EjApmeQr595AW0Lwm0mLNY0kRSgsM-wnaz0mjOQA60IBdVwjUOSI8tpmcgWGrOSPgO0G2b3DJW2Ivkdo6Er3UKabatTDdavz5XwQUXLRQQERTEA2KHokVH63E1zFEEf6p3ELF8wW9KmjMwyBINsdeTmKgUJ4cMvKrApfkV1e-IsYuu9sQG40zdQISI5USozZC4swzc0HEMkVkHlI1Z74vsZpE-mZ9mD_3VKGs9-Wm_nnQ" alt="Meera Nair" class="w-10 h-10 rounded-full object-cover">
+                <div>
+                  <p class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Meera Nair</p>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Regular Guest</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="bg-surface-container-lowest rounded-lg p-gutter-lg border border-outline-variant shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-3">
+                <div class="flex text-accent-deep">
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  &#34;Ordered a custom cupcake box for my sister&#39;s birthday—it arrived in 30 minutes, beautifully ribboned, and every single flavor was heavenly.&#34;
+                </p>
+              </div>
+              <div class="flex items-center gap-3 pt-3 border-t border-secondary-container">
+                <div class="w-10 h-10 rounded-full bg-tertiary flex items-center justify-center font-title text-title-sm text-on-tertiary">AR</div>
+                <div>
+                  <p class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Arjun Rao</p>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Verified Buyer</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="bg-surface-container-lowest rounded-lg p-gutter-lg border border-outline-variant shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-3">
+                <div class="flex text-accent-deep">
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  &#34;Their Belgian waffles and soufflé pancakes are unmatched. Warm, crispy, not overly sweet, and the staff always greets you with a smile.&#34;
+                </p>
+              </div>
+              <div class="flex items-center gap-3 pt-3 border-t border-secondary-container">
+                <div class="w-10 h-10 rounded-full bg-peach-container flex items-center justify-center font-title text-title-sm text-on-peach-container">SK</div>
+                <div>
+                  <p class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Sana Kapoor</p>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Food Blogger</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Instagram-Inspired Gallery + Newsletter -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-gutter-lg py-section">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-gutter-lg">
+          <div>
+            <span class="font-body text-body-md text-accent-deep italic" data-design-text-token="body-md">@sugarrushcafe</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Fresh From Our Dessert Bar</h2>
+          </div>
+          <a href="../gallery/Gallery.html" class="font-label text-label-lg text-accent-deep hover:underline" data-design-text-token="label-lg">Explore Full Gallery →</a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-md mb-section">
+          <a href="../gallery/Gallery.html" class="rounded-lg overflow-hidden border border-outline-variant aspect-square group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDC7S0_KU7MtXLU-LrKlF0U9LBjMVaVLLjixa11ovvpDHqvlTFNLx7QRWzIANfm_ROcsN3dnSH9QiwxSo4PHtVPWntQby4fDsrxIZnilMQn6XM5jU2ehtkTu2SdqTz06_40Rzw1dcA1ru7IAFOk8YSo2qJBmL1OBiSCMceKjINnHXc0qI1h-ZuUBkiXAc6Dpz4QPcyf0SnV0kAuyFVfEVqhG09dk8DyWieBE6leLDoIxI_Z6w" alt="Glazed brioche donuts" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+          </a>
+          <a href="../gallery/Gallery.html" class="rounded-lg overflow-hidden border border-outline-variant aspect-square group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbEf34O8gTRBrBZdNlBBf2lLBeKYxM97C3R9zUMe-vV37y9dr4CB_shtX_8SXxOry0ehf9P4x4miDBAd8S4H6jR3elJ2zE-jcNW_ZMNnmn2X204-19X1W3hz2hdwZYWm9Q6JjGeoGxVegcOJmqZeu97G4p5e0POJ14FCupRgmJSEsge_B4I-vxvA1gy1mTNDJ6hXPtLU_MqQfdXHBm39jHRmqjghqW_R3Y9mBumcLeJhemeOWNLQ" alt="Artisan gelato" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+          </a>
+          <a href="../gallery/Gallery.html" class="rounded-lg overflow-hidden border border-outline-variant aspect-square group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAaqbeQh2c-IlSCqxVKhKsmROFFZqtt_0sJBW_I1ntGg3RxGjyAlGSxObvBzTnQjbsssGwzNSySjs9qAq8nbEKGBxgqY2DmBNjmP1na-oyX2mAGTRn66LFUkaONvC0kM3RuDVcBpewvvYro4BTKTXoFmww03l7P7UBbgWTXVmUXXpSrmKMnnMD2ZDFY86GwIIv1RrKtAorfy469IUis7rqBpeTSSBbgD5KhE7Nw6zxk33s4FlalNQ" alt="Pastries and macarons" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+          </a>
+          <a href="../gallery/Gallery.html" class="rounded-lg overflow-hidden border border-outline-variant aspect-square group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsvtGomwDZbVrYE88SWFQ7zFIr0tAw6vOZeuLSpQLO95NysdsrGInhdWgVykm2W_2d0hKal4bzpCCHDn31eoHrwVoK2nTfK5_Vdtzp-qIGfubAG6xH8YI7ZJ8W38mxo6IkIowF3QAzZu9NyMBAC3sgBTXRHJ1c67AxwDJ-GUbXP26TNPjquz6Hg8O59pK32uceJVALahrsDNaEG70TCPEIIXYliFegMADYmdvyozx_moL33Us" alt="Iced rose latte" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+          </a>
+          <a href="../gallery/Gallery.html" class="rounded-lg overflow-hidden border border-outline-variant aspect-square group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB3-rzXKs4dP7HFKvON09MtuYI0ZHAgYTKBbVwltj_a380xGYRwFhwEf92t4Z-OraIC_Ez-CEOjUsu5KD0EtMVEo8VoU_CvuEdC9ZQCny2p_-Di7cdk-en_ru7TelbqFaHSMAChrjTp3rdI-OpueDBd7y9v57p4kolnVAbP6lEJVWRh03KCDingRxEakKBOIHCfcrXNZT0BumBKb9eeyeWUwVVNL6YZZgAbOACy5_hcOkGuJ0Q" alt="Frosting cupcakes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+          </a>
+          <a href="../gallery/Gallery.html" class="rounded-lg overflow-hidden border border-outline-variant aspect-square group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAV1q4z8FDxsCnQ2ZQA0kX_hukPOLOhSmT9cBveaMROy1vHW42PNYmOoogBJIiODSM5Z5ZFbrNJadRxbgc2AYMOB1_RxijIT6JcFY4XxW2RwfPyQ_mcgZkVHSICCV8fV5RAmemSL926rtw5TSobG0TaLFM_x4qtrf3fiUVd8REO7YBMfI5povjSimK0jk_uXqib7kBFEdZXwiKqSUfcQ1_H0Kb_6VIxJuPqXMk4oeLikd6qeReXwqRHo6gBNg" alt="Celebration dessert table" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+          </a>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="bg-surface-container-lowest rounded-xl p-gutter-xl border border-outline-variant shadow-sm text-center max-w-3xl mx-auto">
+          <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Join the Sweet Club</h3>
+          <p class="font-body text-body-md text-on-surface-variant mt-2 mb-6" data-design-text-token="body-md">
+            Get secret menu drops, seasonal berry specials, and birthday cake perks straight to your inbox.
+          </p>
+          <form onsubmit="event.preventDefault(); document.getElementById(&#39;news-msg&#39;).classList.remove(&#39;hidden&#39;);" class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+            <input type="email" required placeholder="Enter your email address" class="flex-1 rounded-full bg-surface border border-outline-variant px-5 py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-accent-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <button type="submit" class="px-6 py-3 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-accent hover:text-on-accent transition-colors" data-design-text-token="label-lg">Subscribe</button>
+          </form>
+          <p id="news-msg" class="hidden font-body text-body-sm text-success mt-3" data-design-text-token="body-sm">Welcome to the Sweet Club! Check your inbox for your 15% off treat.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg py-12 grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+        <div class="flex flex-col gap-3">
+          <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Sugar Rush Café</span>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Life is Sweeter Here! Handcrafted cakes, waffles, pastries, and specialty coffees made fresh daily.</p>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h4 class="font-title text-title-sm text-on-surface mb-1" data-design-text-token="title-sm">Explore</h4>
+          <a href="../our-menu/OurMenu.html" class="font-body text-body-sm text-on-surface-variant hover:text-accent-deep" data-design-text-token="body-sm">Our Menu</a>
+          <a href="../about-us/AboutUs.html" class="font-body text-body-sm text-on-surface-variant hover:text-accent-deep" data-design-text-token="body-sm">About Us</a>
+          <a href="../gallery/Gallery.html" class="font-body text-body-sm text-on-surface-variant hover:text-accent-deep" data-design-text-token="body-sm">Gallery</a>
+          <a href="../table-reservation/TableReservation.html" class="font-body text-body-sm text-on-surface-variant hover:text-accent-deep" data-design-text-token="body-sm">Reserve a Table</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h4 class="font-title text-title-sm text-on-surface mb-1" data-design-text-token="title-sm">Account</h4>
+          <a href="../customer-profile/CustomerProfile.html" class="font-body text-body-sm text-on-surface-variant hover:text-accent-deep" data-design-text-token="body-sm">My Profile</a>
+          <a href="../shopping-cart-checkout/ShoppingCartCheckout.html" class="font-body text-body-sm text-on-surface-variant hover:text-accent-deep" data-design-text-token="body-sm">Shopping Cart</a>
+          <a href="../admin-dashboard/AdminDashboard.html" class="font-body text-body-sm text-on-surface-variant hover:text-accent-deep" data-design-text-token="body-sm">Admin Portal</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h4 class="font-title text-title-sm text-on-surface mb-1" data-design-text-token="title-sm">Visit Us</h4>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">14 Rosewater Lane, Bandra West, Mumbai</p>
+          <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Open Daily: 9:00 AM – 11:00 PM</p>
+          <p class="font-body text-body-sm text-accent-deep tabular-nums" data-design-text-token="body-sm">+91 98204 55123</p>
+        </div>
+      </div>
+      <div class="border-t border-secondary-container py-4 text-center">
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">© 2026 Sugar Rush Café. Baked with love.</p>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>
